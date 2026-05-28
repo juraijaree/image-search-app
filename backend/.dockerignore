@@ -1,0 +1,7 @@
+**/bin
+**/obj
+**/images
+.git
+.gitignore
+Dockerfile
+.dockerignore
