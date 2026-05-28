@@ -1,0 +1,19 @@
+# .NET build output
+bin/
+obj/
+*.user
+
+# Runtime-generated processed images (local image storage)
+backend/Server/images/
+
+# Frontend
+node_modules/
+dist/
+
+# Local secrets
+.env
+
+# OS / editor
+.DS_Store
+.vs/
+.idea/
