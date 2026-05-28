@@ -20,12 +20,18 @@
 
   <div class="grid">
     @for (image of results(); track image.imageId) {
-      <figure>
-        <img [src]="image.smallUrl" [alt]="image.author" />
+      <figure (click)="preview.set(image)">
+        <img [src]="image.thumbnailUrl" [alt]="image.author" />
         <figcaption>
           {{ image.author }} - {{ image.likes }} likes
         </figcaption>
       </figure>
     }
   </div>
+
+  @if (preview(); as image) {
+    <div class="overlay" (click)="preview.set(null)">
+      <img [src]="image.smallUrl" [alt]="image.author" />
+    </div>
+  }
 </main>

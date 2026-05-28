@@ -41,6 +41,7 @@ h1 {
 .grid figure {
   margin: 0;
   width: 200px;
+  cursor: pointer;
 }
 
 .grid img {
@@ -54,4 +55,22 @@ h1 {
   font-size: 0.85rem;
   color: #555;
   margin-top: 0.25rem;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.overlay img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }

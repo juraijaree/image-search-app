@@ -20,6 +20,7 @@ export class App {
   protected readonly results = signal<ResultImage[]>([]);
   protected readonly loading = signal(false);
   protected readonly error = signal<string | null>(null);
+  protected readonly preview = signal<ResultImage | null>(null);
 
   private eventSource: EventSource | null = null;
 
