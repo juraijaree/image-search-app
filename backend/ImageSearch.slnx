@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Download/Download.csproj" />
+  <Project Path="Resize/Resize.csproj" />
+  <Project Path="Server/Server.csproj" />
+  <Project Path="Shared/Shared.csproj" />
+</Solution>
