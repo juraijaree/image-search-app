@@ -7,12 +7,19 @@
       name="query"
       placeholder="Search images..."
       [(ngModel)]="query"
+      [disabled]="loading()"
     />
-    <button type="submit">Search</button>
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Searching...' : 'Search' }}
+    </button>
   </form>
 
+  @if (error(); as message) {
+    <p class="error">{{ message }}</p>
+  }
+
   <div class="grid">
-    @for (image of results(); track image.id) {
+    @for (image of results(); track image.imageId) {
       <figure>
         <img [src]="image.smallUrl" [alt]="image.author" />
         <figcaption>

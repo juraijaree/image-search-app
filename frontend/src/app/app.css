@@ -27,6 +27,11 @@ h1 {
   cursor: pointer;
 }
 
+.error {
+  color: #b00020;
+  margin: 0 0 1rem;
+}
+
 .grid {
   display: flex;
   flex-wrap: wrap;
