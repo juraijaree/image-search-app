@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      # Set UNSPLASH_ACCESS_KEY in your shell before running `docker compose up`.
+      Unsplash__AccessKey: ${UNSPLASH_ACCESS_KEY}
+      # Empty base URL -> image URLs are relative (/images/...), proxied by nginx.
+      Storage__PublicBaseUrl: ""
+    volumes:
+      # Persist processed images across container restarts.
+      - backend-images:/app/images
+    # Not published to the host: the frontend proxies /api and /images internally.
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  backend-images:
